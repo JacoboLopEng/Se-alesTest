@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Señales Biomédicas — Repaso Test</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --surface2: #222535;
+    --border: #2e3248;
+    --accent: #5b6af0;
+    --accent2: #7c8ff5;
+    --green: #22c55e;
+    --red: #ef4444;
+    --yellow: #f59e0b;
+    --text: #e8eaf6;
+    --text2: #9299b8;
+    --text3: #6b7280;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #1a1d27 0%, #141626 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 24px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+  }
+
+  .header-left h1 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.3px;
+  }
+
+  .header-left p {
+    font-size: 12px;
+    color: var(--text2);
+    margin-top: 2px;
+  }
+
+  .score-pill {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-size: 13px;
+    color: var(--text2);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+  }
+
+  .score-pill span { color: var(--accent2); font-weight: 600; }
+
+  /* LAYOUT */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+  }
+
+  /* BLOQUE TABS */
+  .tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+
+  .tab {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+
+  .tab:hover { border-color: var(--accent); color: var(--text); }
+  .tab.active { background: var(--accent); border-color: var(--accent); color: white; }
+  .tab.done { border-color: var(--green); color: var(--green); }
+
+  /* BLOQUE SECTION */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .section-tag {
+    background: var(--accent);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    font-family: var(--mono);
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .section-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .ref-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+    font-size: 13px;
+  }
+
+  .ref-card h4 {
+    font-size: 11px;
+    font-family: var(--mono);
+    color: var(--accent2);
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .ref-card ul { list-style: none; }
+  .ref-card li {
+    color: var(--text2);
+    padding: 3px 0;
+    padding-left: 16px;
+    position: relative;
+    font-size: 13px;
+  }
+  .ref-card li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+  .ref-card li strong { color: var(--green); }
+
+  /* QUESTION CARD */
+  .question-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .question-card.answered-correct { border-color: var(--green); }
+  .question-card.answered-wrong { border-color: var(--red); }
+
+  .question-head {
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .q-number {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 11px;
+    font-family: var(--mono);
+    color: var(--text3);
+    white-space: nowrap;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .q-year {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 11px;
+    font-family: var(--mono);
+    color: var(--yellow);
+    white-space: nowrap;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .q-text {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.55;
+    color: var(--text);
+  }
+
+  .options { padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 8px; }
+
+  .option-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    transition: all 0.15s;
+    font-family: 'Inter', sans-serif;
+    width: 100%;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: #1e2235;
+  }
+
+  .option-btn:disabled { cursor: default; }
+
+  .option-letter {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text3);
+    width: 20px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .option-text {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.5;
+  }
+
+  .option-btn.correct {
+    background: rgba(34, 197, 94, 0.1);
+    border-color: var(--green);
+  }
+  .option-btn.correct .option-letter,
+  .option-btn.correct .option-text { color: var(--green); }
+
+  .option-btn.wrong {
+    background: rgba(239, 68, 68, 0.08);
+    border-color: var(--red);
+  }
+  .option-btn.wrong .option-letter,
+  .option-btn.wrong .option-text { color: var(--red); text-decoration: line-through; opacity: 0.7; }
+
+  .option-btn.reveal-correct {
+    background: rgba(34, 197, 94, 0.06);
+    border-color: rgba(34, 197, 94, 0.4);
+  }
+  .option-btn.reveal-correct .option-text { color: var(--green); opacity: 0.8; }
+
+  /* FEEDBACK */
+  .feedback {
+    margin: 4px 16px 16px;
+    background: var(--surface2);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 13px;
+    display: none;
+    gap: 8px;
+    align-items: flex-start;
+    border-left: 3px solid var(--border);
+  }
+
+  .feedback.show { display: flex; }
+  .feedback.correct-fb { border-left-color: var(--green); }
+  .feedback.wrong-fb { border-left-color: var(--red); }
+
+  .feedback-icon { font-size: 16px; flex-shrink: 0; }
+  .feedback-text { color: var(--text2); line-height: 1.5; }
+  .feedback-text strong { color: var(--accent2); }
+
+  /* PROGRESS BAR */
+  .progress-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text3);
+    margin-bottom: 8px;
+    font-family: var(--mono);
+  }
+
+  .progress-bar {
+    height: 6px;
+    background: var(--surface2);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--green));
+    border-radius: 3px;
+    transition: width 0.4s ease;
+  }
+
+  /* SECTION BLOCK */
+  .section-block { display: none; }
+  .section-block.active { display: block; }
+
+  /* RESET BTN */
+  .reset-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 18px;
+    color: var(--text2);
+    font-size: 13px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.15s;
+  }
+  .reset-btn:hover { border-color: var(--red); color: var(--red); }
+
+  .header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+  /* COMPLETION */
+  .completion-banner {
+    display: none;
+    background: rgba(34, 197, 94, 0.08);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    font-size: 14px;
+    color: var(--green);
+    font-weight: 500;
+    text-align: center;
+  }
+
+  .completion-banner.show { display: block; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <h1>Señales Biomédicas — 2º Parcial</h1>
+    <p>Banco de preguntas tipo test · UPV Grado Ing. Biomédico · 2022–2025</p>
+  </div>
+  <div class="header-actions">
+    <div class="score-pill">Aciertos: <span id="score-display">0 / 0</span></div>
+    <button class="reset-btn" onclick="resetAll()">↺ Reiniciar</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span>Progreso global</span>
+      <span id="progress-label-text">0 respondidas</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div id="sections-container"></div>
+
+</div>
+
+<script>
+const data = [
+  {
+    id: "eeg",
+    tag: "BLOQUE 1",
+    title: "Ondas Cerebrales EEG",
+    ref: {
+      title: "Frecuencias de las ondas cerebrales",
+      items: [
+        "<strong>Delta (&lt;4 Hz)</strong> → sueño profundo, epilepsia",
+        "<strong>Theta (4–8 Hz)</strong> → somnolencia, sueño ligero",
+        "<strong>Alfa (8–13 Hz)</strong> → relajación con ojos cerrados ← LA MÁS PREGUNTADA",
+        "<strong>Beta (13–30 Hz)</strong> → actividad, concentración, tareas complejas",
+        "<strong>Gamma (&gt;30 Hz)</strong> → procesamiento activo de información",
+        "Más oscilaciones rápidas = mayor frecuencia. Ondas lentas+amplias = delta/theta"
+      ]
+    },
+    questions: [
+      {
+        year: "2025",
+        text: "Un EEG registrado en un sujeto adulto despierto, en reposo y con los ojos cerrados, muestra una actividad rítmica dominante de aproximadamente 10 ondas por segundo. ¿Qué ritmo predomina?",
+        options: [
+          { letter: "a", text: "Ritmo delta, característico del sueño profundo.", correct: false },
+          { letter: "b", text: "Ritmo alfa, característico de la relajación con ojos cerrados.", correct: true },
+          { letter: "c", text: "Ritmo beta, asociado a la activación de zonas de la corteza.", correct: false },
+          { letter: "d", text: "Ritmo gamma, asociado al procesamiento activo de información.", correct: false },
+        ],
+        explanation: "10 Hz cae en la banda alfa (8–13 Hz). Ojos cerrados + reposo = condición clásica del ritmo alfa."
+      },
+      {
+        year: "2022",
+        text: "La figura muestra 1 segundo de EEG en dos situaciones: traza superior con muchas oscilaciones rápidas, traza inferior con ondas lentas y amplias. La deducción más correcta es:",
+        options: [
+          { letter: "a", text: "Traza superior: ondas beta (actividad/tarea compleja). Traza inferior: ondas theta (somnolencia).", correct: true },
+          { letter: "b", text: "Traza inferior: ondas delta (sueño profundo). Traza superior: mezcla alfa+theta.", correct: false },
+          { letter: "c", text: "Traza superior: ondas gamma (baja frecuencia). Traza inferior: ondas alfa (somnolencia).", correct: false },
+          { letter: "d", text: "Traza inferior: sueño REM. Traza superior: ondas theta.", correct: false },
+        ],
+        explanation: "Muchas oscilaciones rápidas = alta frecuencia = beta. Ondas lentas y amplias = menor frecuencia = theta."
+      },
+      {
+        year: "2025",
+        text: "Registro EEG izquierda: baja amplitud, ondas rápidas. Registro derecha: alta amplitud, ondas lentas. Conclusión más acertada:",
+        options: [
+          { letter: "a", text: "Izquierda: somnolencia/sueño ligero con ondas alfa. Derecha: sueño profundo con sincronismo neuronal, frecuencia menor y amplitud mayor.", correct: true },
+          { letter: "b", text: "Izquierda: somnolencia con ondas theta muy lentas. Derecha: sueño profundo con frecuencia en banda beta.", correct: false },
+          { letter: "c", text: "Derecha: fase REM con interferencia del movimiento de los ojos.", correct: false },
+          { letter: "d", text: "Derecha: sujeto despierto con alta actividad neuronal y amplitud elevada.", correct: false },
+        ],
+        explanation: "En sueño profundo las neuronas se sincronizan → ondas lentas (delta) y de mayor amplitud. En sueño ligero predomina alfa."
+      },
+      {
+        year: "2023",
+        text: "Tres registros de EEG de un mismo sujeto: izquierda con amplitud normal, centro con aumento de amplitud y frecuencia en ALGUNAS posiciones (no en todas), derecha con actividad de gran amplitud generalizada. La deducción más acertada es:",
+        options: [
+          { letter: "a", text: "Ataque de epilepsia: izquierda = pre-ictal, centro = ictal (máximo crítico), derecha = post-ictal.", correct: true },
+          { letter: "b", text: "Sujeto normal en diferentes fases del sueño.", correct: false },
+          { letter: "c", text: "El canal registra zona frontal, lo que se ve es interferencia del movimiento ocular.", correct: false },
+          { letter: "d", text: "Derecha = sueño REM, izquierda = sueño profundo.", correct: false },
+        ],
+        explanation: "La epilepsia se caracteriza por aumento súbito de amplitud y frecuencia. Pre-ictal → ictal → post-ictal es el patrón clásico."
+      }
+    ]
+  },
+  {
+    id: "artefactos",
+    tag: "BLOQUE 2",
+    title: "Artefactos e Interferencias EEG",
+    ref: {
+      title: "Reglas clave sobre artefactos",
+      items: [
+        "<strong>Artefacto ocular/parpadeo</strong> → SIEMPRE registrar EOG + cancelación lineal (mínimos cuadrados)",
+        "<strong>Red eléctrica 50 Hz</strong> → filtro notch / rechazo de banda. En EEUU: 60 Hz",
+        "<strong>EMG muscular</strong> → interfiere en frecuencias altas (beta/gamma), no en delta",
+        "<strong>ECG fetal en EHG</strong> → filtro paso bajo con corte en 1–2 Hz",
+        "El parpadeo NO se elimina con filtro paso alto ni promediando"
+      ]
+    },
+    questions: [
+      {
+        year: "2024",
+        text: "Durante el registro de un EEG frontal aparecen transitorios de gran amplitud, sincronizados con los parpadeos del sujeto. ¿Cuál es la estrategia de preprocesado más adecuada?",
+        options: [
+          { letter: "a", text: "Aplicar un filtro de rechazo de banda a 50 Hz, ya que el parpadeo coincide con la frecuencia de red.", correct: false },
+          { letter: "b", text: "Promediar segmentos largos de la señal hasta que el artefacto se anule.", correct: false },
+          { letter: "c", text: "Aplicar un filtro paso alto con corte en 30 Hz para eliminar la contribución del parpadeo.", correct: false },
+          { letter: "d", text: "Registrar simultáneamente el EOG y aplicar una cancelación lineal de los artefactos mediante mínimos cuadrados.", correct: true },
+        ],
+        explanation: "El parpadeo no está en 50 Hz. Promediarlo no lo elimina porque es determinista. La solución correcta es medir el EOG y restar su contribución linealmente."
+      },
+      {
+        year: "2025",
+        text: "Para eliminar artefacto ocular se usa: y[n] = x[n] − a1·v1[n] − a2·v2[n]. Los parámetros a1 y a2 son:",
+        options: [
+          { letter: "a", text: "Las frecuencias de corte de filtros paso alto aplicados a las señales EOG.", correct: false },
+          { letter: "b", text: "Los pesos de las señales EOG; obtenidos suponiendo señal deseada nula y minimizando la diferencia entre señal adquirida y combinación lineal de EOGs.", correct: true },
+          { letter: "c", text: "Pesos para estimar mejor la PSD minimizando el error espectral.", correct: false },
+          { letter: "d", text: "Resultado de un ajuste polinómico de segundo orden.", correct: false },
+        ],
+        explanation: "Es filtrado adaptativo: se buscan los pesos a1 y a2 que minimizan el error cuadrático medio (mínimos cuadrados). No son frecuencias de corte."
+      },
+      {
+        year: "2022",
+        text: "¿Cuál de las siguientes afirmaciones sobre artefactos del EEG es más correcta?",
+        options: [
+          { letter: "a", text: "El movimiento ocular genera interferencia importante. Se elimina registrando el EOG y realizando cancelación lineal.", correct: true },
+          { letter: "b", text: "El ECG es una interferencia muy elevada que distorsiona casi todas las ondas. Se elimina con el algoritmo Pan-Tompkins.", correct: false },
+          { letter: "c", text: "El EMG muscular facial interfiere en la banda delta. Se evita con filtro paso alto con corte en 20 Hz.", correct: false },
+          { letter: "d", text: "El movimiento ocular no debe eliminarse porque puede estar indicando una fase REM.", correct: false },
+        ],
+        explanation: "ECG afecta poco al EEG (frecuencias diferentes). EMG interfiere en beta/gamma (alta frecuencia), NO en delta. Artefacto ocular → EOG siempre."
+      },
+      {
+        year: "2023",
+        text: "Registro de EEG en EEUU. Se quiere estudiar ondas delta/theta vs alfa/beta, sin importar gamma. La interferencia de red eléctrica se puede eliminar:",
+        options: [
+          { letter: "a", text: "Con un filtro paso bajo de 40 o 50 Hz.", correct: true },
+          { letter: "b", text: "Con un filtro de rechazo de banda de 50 Hz.", correct: false },
+          { letter: "c", text: "Con un filtro paso alto entre 7 u 8 Hz.", correct: false },
+          { letter: "d", text: "Con un filtro paso banda de 60 Hz.", correct: false },
+        ],
+        explanation: "En EEUU la red es 60 Hz. Como no importa gamma (>30 Hz), basta un paso bajo de 40–50 Hz. Un notch de 50 Hz sería incorrecto porque la red americana es 60 Hz."
+      }
+    ]
+  },
+  {
+    id: "welch",
+    tag: "BLOQUE 3",
+    title: "Estimación Espectral: Welch vs Periodograma",
+    ref: {
+      title: "La regla fundamental — siempre hay un trade-off",
+      items: [
+        "<strong>Ventana larga (1 segmento)</strong> → MEJOR resolución frecuencial, PEOR varianza (estimación estadística mala)",
+        "<strong>Segmentar y promediar (Welch)</strong> → PEOR resolución frecuencial, MEJOR varianza",
+        "Resolución frecuencial Δf = fs / N  (N = nº de muestras de la ventana)",
+        "Ventana más corta → N más pequeño → Δf más grande → peor resolución",
+        "Para diagnóstico clínico suele preferirse buena varianza (estimación fiable)"
+      ]
+    },
+    questions: [
+      {
+        year: "2024",
+        text: "Se dispone de un registro EEG de 1024 muestras. Si se segmenta en tramos cortos con solapamiento y se promedian los periodogramas, ¿qué efecto se obtiene respecto a usar un único periodograma de toda la señal?",
+        options: [
+          { letter: "a", text: "Mejor resolución en frecuencia y menor varianza de la estimación.", correct: false },
+          { letter: "b", text: "Mejor resolución en frecuencia pero mayor varianza de la estimación.", correct: false },
+          { letter: "c", text: "Peor resolución en frecuencia pero menor varianza de la estimación.", correct: true },
+          { letter: "d", text: "La segmentación no afecta ni a la resolución ni a la varianza.", correct: false },
+        ],
+        explanation: "Segmentar = ventanas más cortas = Δf = fs/N aumenta → PEOR resolución. Pero promediar varios periodogramas → MEJOR varianza estadística."
+      },
+      {
+        year: "2022",
+        text: "Un análisis espectral con el método de Welch/WOSA respecto a un periodograma del mismo tamaño total:",
+        options: [
+          { letter: "a", text: "Mejora la varianza y mejora el sesgo.", correct: false },
+          { letter: "b", text: "Mejora la varianza, pero empeora el sesgo.", correct: true },
+          { letter: "c", text: "Empeora la varianza y el sesgo.", correct: false },
+          { letter: "d", text: "Empeora la varianza, pero mejora el sesgo.", correct: false },
+        ],
+        explanation: "Welch promedia → reduce varianza ✓. Usa ventanas más cortas → mayor lóbulo principal → peor sesgo (resolución frecuencial)."
+      },
+      {
+        year: "2025",
+        text: "Para calcular la PSD de un EEG de 30 segundos (15360 datos a 256 Hz) y distinguir fases del sueño, el mejor procesamiento es:",
+        options: [
+          { letter: "a", text: "Segmentar en 6 ventanas sin solapar de 1280 datos cada una y promediar. Aunque disminuya resolución, se tendrá buena estimación espectral.", correct: true },
+          { letter: "b", text: "Obtener la PSD de todos los datos (15360) para mantener la mejor resolución, aunque la estimación no sea buena.", correct: false },
+          { letter: "c", text: "Segmentar en 10 ventanas de 6 s y desplazar en saltos de 1 segundo.", correct: false },
+          { letter: "d", text: "Segmentar en ventanas de 128 datos sin solapar y promediar 15 densidades.", correct: false },
+        ],
+        explanation: "Para diagnóstico clínico se prefiere estimación fiable (baja varianza) aunque se pierda algo de resolución. 6 segmentos dan buen equilibrio."
+      },
+      {
+        year: "2022",
+        text: "EEG de 12 segundos a 256 Hz. PSD calculada con ventana rectangular de 12 segundos. La resolución en frecuencia será:",
+        options: [
+          { letter: "a", text: "Cerca de 0.08 Hz, muy buena; pero la estimación no será buena estadísticamente.", correct: true },
+          { letter: "b", text: "De 1 Hz, suficiente para obtener energías por bandas.", correct: false },
+          { letter: "c", text: "La que marque la frecuencia de muestreo (256 Hz) una vez diezmada.", correct: false },
+          { letter: "d", text: "Cerca de 0.1 Hz, pero puede mejorar con segmentos solapados al 50%.", correct: false },
+        ],
+        explanation: "Δf = 1/T = 1/12 ≈ 0.083 Hz → muy buena resolución. Pero 1 sola ventana = varianza alta (estimación estadísticamente pobre)."
+      },
+      {
+        year: "2023",
+        text: "Registro de 10 segundos de EEG a 256 Hz. MatLab devuelve vector de 512 datos al calcular la PSD. Esto supone que:",
+        options: [
+          { letter: "a", text: "Cálculo con ventanas rectangulares de 4 segundos → resolución 0.25 Hz, mejora estimación.", correct: true },
+          { letter: "b", text: "Cálculo tomando todo el segmento (10 s) → resolución empeora a 0.1 Hz.", correct: false },
+          { letter: "c", text: "Cálculo con 5 segmentos sin solapar → resolución mejora a 0.5 Hz.", correct: false },
+          { letter: "d", text: "Transformada directa sobre 2560 datos para mejor resolución (0.1 Hz).", correct: false },
+        ],
+        explanation: "512 puntos de salida con fs=256 Hz → representan 0–128 Hz. Si la ventana es de 4 s, N = 4×256 = 1024 muestras → Δf = 256/1024 = 0.25 Hz. La DFT devuelve N/2 puntos únicos = 512."
+      }
+    ]
+  },
+  {
+    id: "ehg",
+    tag: "BLOQUE 4",
+    title: "Electrohisterografía (EHG)",
+    ref: {
+      title: "Datos clave del EHG",
+      items: [
+        "<strong>SW (onda lenta)</strong>: &lt; 0.03 Hz",
+        "<strong>FW (onda rápida)</strong>: 0.1 – 1 Hz → fm mínima teórica = 2 Hz, recomendada 4 Hz",
+        "<strong>Detección de contracciones</strong>: SIEMPRE ventana móvil calculando RMS/valor eficaz",
+        "<strong>EHG vs TOCO</strong>: EHG distingue contracciones eficaces (labor) e ineficaces → TOCO no puede",
+        "ECG fetal en EHG → filtro paso bajo con corte en 1–2 Hz"
+      ]
+    },
+    questions: [
+      {
+        year: "2025",
+        text: "Registro de 30 minutos de EHG (fm = 20 Hz). Para detectar contracciones uterinas en el dominio temporal, el mejor algoritmo es:",
+        options: [
+          { letter: "a", text: "Tomar ventanas de 20 s avanzando en saltos de 200 datos para calcular el valor eficaz. Representación temporal de 180 datos.", correct: true },
+          { letter: "b", text: "Tomar ventanas de 200 datos avanzando en saltos de 20 s para calcular el valor eficaz.", correct: false },
+          { letter: "c", text: "Tomar ventanas de 1 minuto avanzando en saltos de 20 datos para el sumatorio.", correct: false },
+          { letter: "d", text: "Tomar ventanas de 20 datos avanzando en saltos de 10 s calculando el promedio.", correct: false },
+        ],
+        explanation: "Ventana de 20 s captura la duración de una contracción. Salto de 200 datos (=10 s a 20 Hz) da buena resolución temporal. 30 min / 10 s = 180 representaciones."
+      },
+      {
+        year: "2024",
+        text: "El espectro de la FW del EHG llega hasta 1 Hz. ¿Cuál es la frecuencia de muestreo mínima teórica para evitar aliasing?",
+        options: [
+          { letter: "a", text: "fm ≥ 2 Hz, porque según Nyquist la fm debe ser al menos el doble de la frecuencia máxima.", correct: true },
+          { letter: "b", text: "fm ≥ 0.5 Hz, porque la fm equivale a la mitad del límite superior.", correct: false },
+          { letter: "c", text: "fm ≥ 20 Hz, porque se debe dejar un margen de seguridad de un orden de magnitud.", correct: false },
+          { letter: "d", text: "fm ≥ 0.34 Hz, determinada por la frecuencia que divide FWL y FWH.", correct: false },
+        ],
+        explanation: "Nyquist: fm_min = 2 × fmax = 2 × 1 Hz = 2 Hz. En la práctica se recomienda 4 Hz para tener margen de seguridad."
+      },
+      {
+        year: "2024",
+        text: "¿Cuál describe correctamente una diferencia entre el EHG y el tocodinamómetro (TOCO) externo?",
+        options: [
+          { letter: "a", text: "El TOCO detecta contracciones con mayor sensibilidad porque mide directamente la deformación mecánica del abdomen.", correct: false },
+          { letter: "b", text: "El EHG proporciona medida más precisa de presión intrauterina porque sus electrodos están más cerca del útero.", correct: false },
+          { letter: "c", text: "El EHG puede distinguir entre contracciones eficaces (labor) e ineficaces (non-labor), mientras que el TOCO no.", correct: true },
+          { letter: "d", text: "El EHG no introduce artefactos de movimiento al no utilizar correas.", correct: false },
+        ],
+        explanation: "La ventaja clave del EHG es el análisis espectral (FWL vs FWH) para clasificar contracciones. Eso es imposible con el TOCO, que solo mide presión mecánica."
+      },
+      {
+        year: "2024",
+        text: "Al registrar un EHG, una interferencia habitual es el ECG fetal. Las frecuencias útiles del EHG no superan 1–2 Hz. ¿Cómo se elimina esta interferencia?",
+        options: [
+          { letter: "a", text: "Aplicando un filtro paso bajo con frecuencia de corte en torno a 1–2 Hz.", correct: true },
+          { letter: "b", text: "Aplicando un filtro paso alto con frecuencia de corte de 20 Hz.", correct: false },
+          { letter: "c", text: "Aplicando un filtro notch sintonizado a 50 Hz.", correct: false },
+          { letter: "d", text: "No se puede eliminar porque el espectro del ECG fetal es idéntico al de la Onda Lenta (SW).", correct: false },
+        ],
+        explanation: "El ECG fetal está en frecuencias > 2 Hz. Un paso bajo con corte en 1–2 Hz elimina el ECG fetal y conserva la señal EHG útil de 0.1–1 Hz."
+      },
+      {
+        year: "2024",
+        text: "En un registro simultáneo de EHG y TOCO se desea detectar contracciones uterinas reales. La estrategia más adecuada sería:",
+        options: [
+          { letter: "a", text: "Calcular el RMS del EHG en ventanas móviles y comprobar si se ajustan con los picos en la TOCO.", correct: true },
+          { letter: "b", text: "Calcular la PSD del EHG y usar la TOCO para confirmar los máximos, obteniendo la duración desde la frecuencia dominante.", correct: false },
+          { letter: "c", text: "Usar solo la TOCO y detectar las contracciones con un umbral fijo de amplitud.", correct: false },
+          { letter: "d", text: "Usar solo el EHG sin procesar y marcar como contracción cualquier pico de amplitud.", correct: false },
+        ],
+        explanation: "Combinar RMS del EHG (detecta actividad eléctrica) con los picos de la TOCO (confirma actividad mecánica) da la detección más fiable de contracciones reales."
+      }
+    ]
+  },
+  {
+    id: "filtros",
+    tag: "BLOQUE 5",
+    title: "Filtros FIR / IIR",
+    ref: {
+      title: "Diferencias clave FIR vs IIR",
+      items: [
+        "<strong>FIR</strong>: respuesta finita, SIN realimentación, fase LINEAL, SIEMPRE estable",
+        "<strong>IIR</strong>: respuesta infinita, CON polos (realimentación), fase no lineal, puede ser inestable",
+        "FIR paso alto orden 1: cero en z = 1 | FIR paso bajo orden 1: cero en z = −1",
+        "IIR paso bajo orden 1: polo &lt; 1, cero en z = −1",
+        "Filtros ideales: NO implementables → respuesta al impulso = sinc (duración infinita)"
+      ]
+    },
+    questions: [
+      {
+        year: "2024",
+        text: "Respecto a los filtros FIR/IIR, ¿qué afirmación es correcta?",
+        options: [
+          { letter: "a", text: "Los filtros FIR tienen una respuesta impulsional finita.", correct: true },
+          { letter: "b", text: "Los filtros FIR tienen realimentación en el diagrama de bloques.", correct: false },
+          { letter: "c", text: "Los filtros IIR tienen una respuesta al impulso finita.", correct: false },
+          { letter: "d", text: "Los filtros IIR son siempre estables.", correct: false },
+        ],
+        explanation: "FIR = Finite Impulse Response. Sin realimentación (solo zeros). IIR tiene polos y puede ser inestable. Solo FIR garantiza fase lineal."
+      },
+      {
+        year: "2022/2024",
+        text: "¿Por qué no son implementables en la práctica los filtros ideales?",
+        options: [
+          { letter: "a", text: "Porque son de duración infinita.", correct: true },
+          { letter: "b", text: "Porque son de duración finita.", correct: false },
+          { letter: "c", text: "Porque se pueden expresar en forma de coeficientes de polinomios.", correct: false },
+          { letter: "d", text: "Porque en general tienen una respuesta en frecuencia muy simple.", correct: false },
+        ],
+        explanation: "El filtro ideal paso bajo tiene h(t) = sinc(t), que es infinita en el tiempo y no causal. No se puede implementar físicamente."
+      },
+      {
+        year: "2022",
+        text: "Un filtro FIR de orden 1 paso alto tiene:",
+        options: [
+          { letter: "a", text: "h(n) con una muestra positiva y otra negativa, y por tanto un cero en z = 1.", correct: true },
+          { letter: "b", text: "h(n) con dos muestras positivas y por tanto un cero en z = −1.", correct: false },
+          { letter: "c", text: "h(n) con dos muestras negativas y dos positivas con ceros en z = 1 y z = −1.", correct: false },
+          { letter: "d", text: "h(n) con cuatro muestras positivas y sin cero en z = 1.", correct: false },
+        ],
+        explanation: "Paso alto orden 1: h = [1, −1]. H(z) = 1 − z⁻¹. Cero cuando z = 1 (frecuencia cero/DC). La suma es cero en DC, que corresponde a z = 1."
+      },
+      {
+        year: "2024",
+        text: "Respecto al rizado en la banda de paso del filtro IIR:",
+        options: [
+          { letter: "a", text: "Dependiendo del tipo de filtro analógico del que deriva puede tener o no rizado.", correct: true },
+          { letter: "b", text: "Siempre tiene rizado.", correct: false },
+          { letter: "c", text: "Nunca tiene rizado.", correct: false },
+          { letter: "d", text: "Tendrá rizado si la ventana es muy grande.", correct: false },
+        ],
+        explanation: "Butterworth → sin rizado en ninguna banda. Chebyshev I → rizado en banda de paso. Chebyshev II → rizado en banda de stop. Elíptico → rizado en ambas. Depende del prototipo."
+      },
+      {
+        year: "2022",
+        text: "Al diseñar un filtro FIR, se produce un retardo:",
+        options: [
+          { letter: "a", text: "Igual al orden del filtro.", correct: false },
+          { letter: "b", text: "Igual al (orden del filtro) / 2.", correct: true },
+          { letter: "c", text: "Igual al nº de coeficientes del filtro.", correct: false },
+          { letter: "d", text: "No hay retardo.", correct: false },
+        ],
+        explanation: "Un filtro FIR simétrico de orden N tiene retardo de grupo constante = N/2 muestras. Esto es consecuencia de su fase lineal."
+      }
+    ]
+  },
+  {
+    id: "psd",
+    tag: "BLOQUE 6",
+    title: "PSD y Señales Aleatorias",
+    ref: {
+      title: "Conceptos fundamentales",
+      items: [
+        "<strong>PSD</strong> = TFN de la autocorrelación Rxx[k]  (Teorema de Wiener-Khinchin)",
+        "<strong>Estacionaria</strong>: propiedades estadísticas NO cambian con el tiempo",
+        "<strong>Ergódica</strong>: promedios temporales = promedios estadísticos (1 realización basta)",
+        "<strong>No estacionaria</strong>: usar Análisis Tiempo-Frecuencia (STFT)",
+        "TFN de una secuencia discreta: función CONTINUA y PERIÓDICA de periodo 1"
+      ]
+    },
+    questions: [
+      {
+        year: "2022",
+        text: "La Densidad Espectral de Potencia (PSD) de un PED estacionario es:",
+        options: [
+          { letter: "a", text: "La TFN de la Autocorrelación.", correct: true },
+          { letter: "b", text: "Un proceso aleatorio.", correct: false },
+          { letter: "c", text: "Una función finita.", correct: false },
+          { letter: "d", text: "Igual a la TFN del PED.", correct: false },
+        ],
+        explanation: "Teorema de Wiener-Khinchin: PSD(f) = DTFT{Rxx[k]}. La PSD es la transformada de Fourier de la función de autocorrelación, no de la señal directamente."
+      },
+      {
+        year: "2022",
+        text: "Para realizar un análisis espectral de señales aleatorias NO estacionarias se utiliza:",
+        options: [
+          { letter: "a", text: "Análisis Tiempo-Frecuencia.", correct: true },
+          { letter: "b", text: "Estimas de la DEP.", correct: false },
+          { letter: "c", text: "DFT.", correct: false },
+          { letter: "d", text: "TFN.", correct: false },
+        ],
+        explanation: "Las señales no estacionarias tienen propiedades que cambian con el tiempo → necesitas ver cómo varía el contenido frecuencial → STFT (análisis tiempo-frecuencia)."
+      },
+      {
+        year: "2024",
+        text: "Las señales aleatorias estacionarias ergódicas se caracterizan por:",
+        options: [
+          { letter: "a", text: "Ser expresables mediante una fórmula matemática.", correct: false },
+          { letter: "b", text: "Tener propiedades estadísticas invariantes a una traslación temporal.", correct: false },
+          { letter: "c", text: "Tener propiedades estadísticas dependientes del tiempo.", correct: false },
+          { letter: "d", text: "Que los promedios temporales de una sola realización son iguales a los promedios estadísticos de toda la colección.", correct: true },
+        ],
+        explanation: "Ergódica significa que con una sola realización larga puedes calcular todas las propiedades estadísticas. Estacionaria es la invarianza temporal (opción b describe estacionaria, no ergódica)."
+      },
+      {
+        year: "2022/2024",
+        text: "La TFN de una secuencia discreta es una función:",
+        options: [
+          { letter: "a", text: "Continua y periódica de periodo 1.", correct: true },
+          { letter: "b", text: "Discreta y no periódica.", correct: false },
+          { letter: "c", text: "Continua y no periódica.", correct: false },
+          { letter: "d", text: "Discreta y periódica de periodo 1.", correct: false },
+        ],
+        explanation: "La DTFT de una señal discreta es continua en frecuencia (no discreta) y periódica con periodo 1 en frecuencia normalizada. La DFT sí es discreta (es un muestreo de la TFN)."
+      },
+      {
+        year: "2024",
+        text: "Si aumentamos el tamaño de la DFT/FFT de una secuencia:",
+        options: [
+          { letter: "a", text: "Seguimos mejor a la TFN concreta muestreada a una cierta fs.", correct: true },
+          { letter: "b", text: "Seguimos peor a la TFN concreta muestreada a una cierta fs.", correct: false },
+          { letter: "c", text: "Cogemos más ancho de banda de la señal muestreada a fs.", correct: false },
+          { letter: "d", text: "Cogemos menos ancho de banda de la señal muestreada a fs.", correct: false },
+        ],
+        explanation: "Más puntos DFT = más muestras de la TFN en frecuencia = seguimos mejor la TFN continua. El ancho de banda NO cambia (eso lo controla fs, no el tamaño de la DFT)."
+      }
+    ]
+  },
+  {
+    id: "pe",
+    tag: "BLOQUE 7",
+    title: "Potenciales Evocados",
+    ref: {
+      title: "Conceptos clave",
+      items: [
+        "<strong>Técnica</strong>: segmentar señal sincronizada con estímulos + PROMEDIAR (elimina ruido, conserva respuesta)",
+        "<strong>Parámetros</strong>: LATENCIA (cuándo llega el pico) y AMPLITUD",
+        "<strong>PEV visual</strong>: N75 (temprano), <strong>P100</strong> (principal), N135 (tardío)",
+        "<strong>P300 cognitivo</strong>: latencia normal &lt; 300 ms. Si &gt; 400 ms → problema cognitivo",
+        "PE auditivos (BAEP): ondas I–V en ventana de 10 ms, necesita fm alta (&gt; 256 Hz)"
+      ]
+    },
+    questions: [
+      {
+        year: "2023",
+        text: "Dos PEV del mismo paciente (ojo izquierdo arriba, ojo derecho abajo). El ojo derecho muestra retraso en la latencia y disminución en la amplitud. La primera conclusión es:",
+        options: [
+          { letter: "a", text: "En el ojo derecho hay un problema porque aparece un retraso en la latencia y una disminución en la amplitud.", correct: true },
+          { letter: "b", text: "Ambos ojos funcionan correctamente porque el estímulo está desfasado.", correct: false },
+          { letter: "c", text: "En el ojo izquierdo hay un problema porque las amplitudes son mayores.", correct: false },
+          { letter: "d", text: "El ojo derecho tiene un problema leve solo en N75, pero P100 y N145 son correctas.", correct: false },
+        ],
+        explanation: "Retraso en latencia + disminución de amplitud = alteración en la vía visual del ojo derecho. Es signo clásico de neuritis óptica (ej. en esclerosis múltiple)."
+      },
+      {
+        year: "2025",
+        text: "Potencial evocado cognitivo en sujeto de 15 años para diagnóstico de TDAH. La onda P300 aparece con latencia superior a 400 ms. Se puede adelantar que:",
+        options: [
+          { letter: "a", text: "Desarrollo cognitivo normal ya que la onda P300 tiene latencia algo inferior a 300 ms.", correct: false },
+          { letter: "b", text: "El sujeto no tiene desarrollo cognitivo adecuado porque la onda P300 aparece con latencia superior a 400 ms.", correct: true },
+          { letter: "c", text: "Déficit de atención porque las ondas tienen cambio en la polaridad.", correct: false },
+          { letter: "d", text: "Desarrollo cognitivo normal porque la amplitud de la P300 es superior al resto.", correct: false },
+        ],
+        explanation: "P300 normal: latencia ~ 300 ms en adultos jóvenes. Latencia > 400 ms indica procesamiento cognitivo enlentecido → compatible con TDAH."
+      },
+      {
+        year: "2024",
+        text: "Para obtener PEs auditivos del tronco cerebral con 19 estímulos/segundo durante 90 segundos, la técnica más adecuada es:",
+        options: [
+          { letter: "a", text: "Segmentar la señal coincidiendo con los estímulos, capturar más de 1600 segmentos y promediarlos. La fm no pudo ser de 256 Hz para tener buena resolución temporal.", correct: true },
+          { letter: "b", text: "Segmentar para obtener 90 ventanas de un segundo y promediarlas.", correct: false },
+          { letter: "c", text: "Calcular los valores eficaces de los 1700 segmentos aproximados.", correct: false },
+          { letter: "d", text: "Tomar ventanas de 10 ms y promediar las 9000 ventanas.", correct: false },
+        ],
+        explanation: "19 estím/s × 90 s ≈ 1710 segmentos. Se promedian para extraer la respuesta del ruido. La ventana es ~50 ms (1/19 s). Para resolución temporal adecuada se necesita fm > 256 Hz (ej. 1024 Hz)."
+      },
+      {
+        year: "2022",
+        text: "¿Cuál de los parámetros y nomenclatura de un potencial evocado visual es más correcta?",
+        options: [
+          { letter: "a", text: "Los parámetros principales son la latencia y la amplitud: N75 (temprano), P100 y N135 (tardío).", correct: true },
+          { letter: "b", text: "Los parámetros principales son la latencia y el número de pico: N80 (tardío), P100 (pico negativo) y N150 (temprano).", correct: false },
+          { letter: "c", text: "El único parámetro relevante es la amplitud y los picos son N75 y N200.", correct: false },
+          { letter: "d", text: "Solo destaca el P100, que corresponde con un pico negativo invertido.", correct: false },
+        ],
+        explanation: "PEV: latencia y amplitud son ambos importantes. N = negativo, P = positivo. N75 es el primer componente, P100 el más clínico, N135 el tardío. P100 es un pico POSITIVO (no negativo)."
+      }
+    ]
+  }
+];
+
+// STATE
+let answered = {};
+let correct = 0;
+let total = 0;
+
+function buildUI() {
+  const tabsEl = document.getElementById('tabs');
+  const container = document.getElementById('sections-container');
+
+  data.forEach((section, si) => {
+    // TAB
+    const tab = document.createElement('button');
+    tab.className = 'tab' + (si === 0 ? ' active' : '');
+    tab.textContent = section.title;
+    tab.dataset.id = section.id;
+    tab.onclick = () => switchTab(section.id);
+    tabsEl.appendChild(tab);
+
+    // SECTION BLOCK
+    const block = document.createElement('div');
+    block.className = 'section-block' + (si === 0 ? ' active' : '');
+    block.id = 'section-' + section.id;
+
+    // Header
+    const hdr = document.createElement('div');
+    hdr.className = 'section-header';
+    hdr.innerHTML = `<span class="section-tag">${section.tag}</span><h2 class="section-title">${section.title}</h2>`;
+    block.appendChild(hdr);
+
+    // Ref card
+    const ref = document.createElement('div');
+    ref.className = 'ref-card';
+    ref.innerHTML = `<h4>📌 ${section.ref.title}</h4><ul>${section.ref.items.map(i => `<li>${i}</li>`).join('')}</ul>`;
+    block.appendChild(ref);
+
+    // Questions
+    section.questions.forEach((q, qi) => {
+      const qid = `${section.id}-${qi}`;
+      total++;
+
+      const card = document.createElement('div');
+      card.className = 'question-card';
+      card.id = 'card-' + qid;
+
+      const head = document.createElement('div');
+      head.className = 'question-head';
+      head.innerHTML = `<span class="q-number">P${qi+1}</span><span class="q-year">${q.year}</span><p class="q-text">${q.text}</p>`;
+      card.appendChild(head);
+
+      const opts = document.createElement('div');
+      opts.className = 'options';
+      q.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.id = `btn-${qid}-${opt.letter}`;
+        btn.dataset.correct = opt.correct;
+        btn.dataset.qid = qid;
+        btn.innerHTML = `<span class="option-letter">${opt.letter})</span><span class="option-text">${opt.text}</span>`;
+        btn.onclick = () => handleAnswer(qid, opt.letter, opt.correct, q.options, q.explanation);
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      fb.id = 'fb-' + qid;
+      card.appendChild(fb);
+
+      block.appendChild(card);
+    });
+
+    container.appendChild(block);
+  });
+
+  updateScore();
+}
+
+function switchTab(id) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.id === id));
+  document.querySelectorAll('.section-block').forEach(b => b.classList.toggle('active', b.id === 'section-' + id));
+}
+
+function handleAnswer(qid, chosenLetter, isCorrect, allOptions, explanation) {
+  if (answered[qid]) return;
+  answered[qid] = { chosen: chosenLetter, correct: isCorrect };
+  if (isCorrect) correct++;
+
+  // Style all buttons
+  allOptions.forEach(opt => {
+    const btn = document.getElementById(`btn-${qid}-${opt.letter}`);
+    btn.disabled = true;
+    if (opt.correct) {
+      btn.classList.add(opt.letter === chosenLetter ? 'correct' : 'reveal-correct');
+    } else if (opt.letter === chosenLetter && !isCorrect) {
+      btn.classList.add('wrong');
+    }
+  });
+
+  // Card border
+  const card = document.getElementById('card-' + qid);
+  card.classList.add(isCorrect ? 'answered-correct' : 'answered-wrong');
+
+  // Feedback
+  const fb = document.getElementById('fb-' + qid);
+  fb.className = `feedback show ${isCorrect ? 'correct-fb' : 'wrong-fb'}`;
+  fb.innerHTML = `
+    <span class="feedback-icon">${isCorrect ? '✓' : '✗'}</span>
+    <span class="feedback-text"><strong>${isCorrect ? '¡Correcto!' : 'Incorrecto.'}</strong> ${explanation}</span>
+  `;
+
+  updateScore();
+  updateTabDone();
+}
+
+function updateScore() {
+  const answeredCount = Object.keys(answered).length;
+  document.getElementById('score-display').textContent = `${correct} / ${answeredCount}`;
+  document.getElementById('progress-label-text').textContent = `${answeredCount} de ${total} respondidas`;
+  const pct = total > 0 ? (answeredCount / total) * 100 : 0;
+  document.getElementById('progress-fill').style.width = pct + '%';
+}
+
+function updateTabDone() {
+  data.forEach(section => {
+    const allDone = section.questions.every((_, qi) => answered[`${section.id}-${qi}`]);
+    const tab = document.querySelector(`.tab[data-id="${section.id}"]`);
+    if (allDone && tab) tab.classList.add('done');
+  });
+}
+
+function resetAll() {
+  answered = {};
+  correct = 0;
+  document.querySelectorAll('.option-btn').forEach(btn => {
+    btn.disabled = false;
+    btn.classList.remove('correct', 'wrong', 'reveal-correct');
+  });
+  document.querySelectorAll('.question-card').forEach(c => c.classList.remove('answered-correct', 'answered-wrong'));
+  document.querySelectorAll('.feedback').forEach(f => { f.className = 'feedback'; f.innerHTML = ''; });
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('done'));
+  updateScore();
+}
+
+buildUI();
+</script>
+</body>
+</html>
